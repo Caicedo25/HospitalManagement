@@ -1,0 +1,12 @@
+# Qt / qmake build outputs
+build/
+debug/
+release/
+Makefile
+Makefile.*
+*.o
+*.obj
+.qmake.stash
+*.user
+*.pro.user
+*.exe
