@@ -52,7 +52,7 @@ DepartmentPage::DepartmentPage(int userId, QWidget *parent)
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_view->verticalHeader()->setVisible(false);
     m_view->horizontalHeader()->setHighlightSections(false);
-    m_view->horizontalHeader()->setStretchLastSection(true);
+    m_view->horizontalHeader()->setStretchLastSection(false);
     layout->addWidget(m_view, 1);
 
     m_model = new QSqlQueryModel(this);
@@ -82,9 +82,10 @@ void DepartmentPage::refresh()
     m_model->setHeaderData(1, Qt::Horizontal, QStringLiteral("科室名称"));
     m_model->setHeaderData(2, Qt::Horizontal, QStringLiteral("医生人数"));
 
-    m_view->setColumnWidth(0, 80);
-    m_view->setColumnWidth(1, 220);
+    m_view->setColumnWidth(0, 90);
     m_view->setColumnWidth(2, 120);
+    // 科室名称占据剩余宽度，医生人数保持固定宽度
+    m_view->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
 
     const int count = m_model->rowCount();
     m_statusLabel->setStyleSheet(QStringLiteral("color: #4a5a70;"));

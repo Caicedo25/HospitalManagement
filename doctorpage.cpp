@@ -150,7 +150,7 @@ DoctorPage::DoctorPage(int userId, QWidget *parent)
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_view->verticalHeader()->setVisible(false);
     m_view->horizontalHeader()->setHighlightSections(false);
-    m_view->horizontalHeader()->setStretchLastSection(true);
+    m_view->horizontalHeader()->setStretchLastSection(false);
     layout->addWidget(m_view, 1);
 
     m_model = new QSqlQueryModel(this);
@@ -184,10 +184,11 @@ void DoctorPage::refresh()
     m_model->setHeaderData(3, Qt::Horizontal, QStringLiteral("所属科室"));
 
     m_view->setColumnWidth(0, 70);
-    m_view->setColumnWidth(1, 110);
-    m_view->setColumnWidth(2, 140);
-    m_view->setColumnWidth(3, 160);
+    m_view->setColumnWidth(1, 130);
+    m_view->setColumnWidth(2, 150);
     m_view->setColumnHidden(4, true);
+    // 科室名称作为文本列占据剩余宽度，其余列保持固定宽度
+    m_view->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
 
     const int count = m_model->rowCount();
     m_statusLabel->setStyleSheet(QStringLiteral("color: #4a5a70;"));

@@ -242,7 +242,7 @@ void PatientPage::setupUi()
                             | QAbstractItemView::EditKeyPressed);
     m_view->verticalHeader()->setVisible(false);
     m_view->horizontalHeader()->setHighlightSections(false);
-    m_view->horizontalHeader()->setStretchLastSection(true);
+    m_view->horizontalHeader()->setStretchLastSection(false);
     m_view->setWordWrap(false);
     layout->addWidget(m_view, 1);
 
@@ -254,14 +254,15 @@ void PatientPage::setupUi()
     m_view->setModel(m_model);
 
     m_view->setColumnWidth(0, 70);    // 编号
-    m_view->setColumnWidth(1, 100);   // 姓名
-    m_view->setColumnWidth(2, 170);   // 身份证号
+    m_view->setColumnWidth(2, 200);   // 身份证号（18 位需完整显示）
     m_view->setColumnWidth(3, 70);    // 性别
-    m_view->setColumnWidth(4, 110);   // 出生日期
-    m_view->setColumnWidth(5, 90);    // 身高
-    m_view->setColumnWidth(6, 90);    // 体重
-    m_view->setColumnWidth(7, 130);   // 手机号
+    m_view->setColumnWidth(4, 120);   // 出生日期
+    m_view->setColumnWidth(5, 100);   // 身高
+    m_view->setColumnWidth(6, 100);   // 体重
+    m_view->setColumnWidth(7, 150);   // 手机号
     m_view->setColumnWidth(8, 80);    // 年龄
+    // 姓名列占据剩余宽度，避免把“年龄”等短列拉得很宽
+    m_view->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     m_view->setColumnHidden(m_model->fieldIndex(QStringLiteral("created_timestamp")), true);
 
     connect(findButton, &QPushButton::clicked, this, &PatientPage::applyFilter);
